@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  {% for post in posts %}
+    <div class="post-entry mb-5">
+      <h2 class="title is-size-4">
+        <a class="has-text-info" href="{{ post.get_absolute_url }}">
+            {{ post.title }}
+        </a>
+      </h2>  
+      <p class="is-size-4 has-background-grey-lighter has-text-primary pl-5">Author: {{ post.author }}</p>
+      <div class="box">{{ post.body }}</div>
+    </div>
+  {% endfor %}
+{% endblock content %}
