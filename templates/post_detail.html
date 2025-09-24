@@ -5,5 +5,9 @@
     <h2 class="title is-size-4 has-text-info">{{ post.title }}</h2>
     <div class="box">{{ post.body }}</div>
 </div>
+<div class="buttons">
+<p><a class="button is-primary" href="{% url 'post_edit' post.pk %}">Edit Blog Post</a></p>
+<p><a class="button is-danger" href="{% url 'post_delete' post.pk %}">Delete Blog Post</a></p>
 
+</div>
 {% endblock content %}

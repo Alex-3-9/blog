@@ -16,7 +16,23 @@
             Django blog
         </a>
     </div>
+    <div class="navbar-end">
+        <a class="navbar-item has-text-info" href="{% url 'post_new' %}">+ New Blog Post</a>
+    </div>
 </nav>
+<div>
+    {% if user.is_authenticated %}
+    <p class="ml-3 is-size-4">Hallo {{ user.username }}!</p>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="ml-3 button is-primary">Log Out</button>
+    </form>
+    {% else %}
+    <p>You are not logged in.</p>
+    <a href="{% url 'login' %}">Log In</a> |
+    <a href="{% url 'signup' %}">Signup</a>
+    {% endif %}
+</div>
 
 <section class="section">
     <div class="container">

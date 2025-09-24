@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title is-size-5 has-text-danger">Edit post</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <input type="Submit" value="Update" class="button is is-primary">
+</form>
+{% endblock content %}
